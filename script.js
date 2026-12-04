@@ -1,4 +1,10 @@
+const SUPABASE_URL = "https://yavnttjyvatudkcymjcn.supabase.co";
+const SUPABASE_KEY = "15ef08c6-cf84-4f59-a7eb-93d81b197dcd";
 
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+    SUPABASE_KEY
+    );
 document.addEventListener("DOMContentLoaded", function () {
 
   const searchForm = document.getElementById("searchForm");
