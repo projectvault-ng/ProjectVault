@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const searchForm = document.getElementById("searchForm");
     const searchInput = document.getElementById("searchInput");
-      const projects = document.querySelectorAll(".project-card");
+      let projects = document.querySelectorAll(".project-card");
         const categories = document.querySelectorAll(".category-card");
           const emptyMessage = document.getElementById("emptyMessage");
             const year = document.getElementById("year");
@@ -169,7 +169,64 @@ document.addEventListener("DOMContentLoaded", function () {
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     document.body.appendChild(modal);
 
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       });
+async function loadResearchMaterials() {
+        const projectGrid = document.getElementById("projectGrid");
 
+          if (!projectGrid) return;
+
+            const { data, error } = await supabaseClient
+                .from("research_materials")
+                    .select("*")
+                        .eq("is_published", true)
+                            .order("created_at", { ascending: false });
+
+                              if (error) {
+                                  console.error("Could not load research materials:", error);
+                                      return;
+                                        }
+
+                                          if (!data || data.length === 0) return;
+
+                                            projectGrid.innerHTML = "";
+
+                                              data.forEach(function (item) {
+                                                  const card = document.createElement("article");
+                                                      card.className = "project-card";
+                                                          card.dataset.category = item.category;
+
+                                                              const tag = document.createElement("div");
+                                                                  tag.className = "project-tag";
+                                                                      tag.textContent = item.category;
+
+                                                                          const heading = document.createElement("h3");
+                                                                              heading.textContent = item.title;
+
+                                                                                  const description = document.createElement("p");
+                                                                                      description.textContent = item.description || "Research description coming soon.";
+
+                                                                                          const footer = document.createElement("div");
+                                                                                              footer.className = "project-footer";
+
+                                                                                                  const price = document.createElement("span");
+                                                                                                      price.className = "price";
+                                                                                                          price.textContent = "₦" + Number(item.price_ngn).toLocaleString("en-NG");
+
+                                                                                                              const button = document.createElement("button");
+                                                                                                                  button.className = "view-button";
+                                                                                                                      button.textContent = "View Details";
+
+                                                                                                                          footer.append(price, button);
+                                                                                                                              card.append(tag, heading, description, footer);
+                                                                                                                                  projectGrid.appendChild(card);
+                                                                                                                                    });
+
+                                                                                                                                      projects = document.querySelectorAll(".project-card");
+                                                                                                                                        filterProjects();
+                                                                                                                                        }
+
+                                                                                                                                        loadResearchMaterials();
+                                                                                                                                    });
+                                                     
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         filterProjects();
 
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         });
