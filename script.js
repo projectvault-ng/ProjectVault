@@ -175,9 +175,9 @@ async function loadResearchMaterials() {
           if (!projectGrid) return;
 
             const { data, error } = await supabaseClient
-                .from("research_materials")
+                .from("pv_projects")
                     .select("*")
-                        .eq("is_published", true)
+                        .eq("status", "published")
                             .order("created_at", { ascending: false });
 
                               if (error) {
