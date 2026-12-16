@@ -221,8 +221,8 @@ async function loadResearchMaterials() {
                                                                                                                                     });
 
                                                                                                                                       projects = document.querySelectorAll(".project-card");
-                                                                                                                                        filterProjects();
-                                                                                                                                        }
+                                                                                                                                        
+                                                                                                                                    
 
                                                                                                                                         loadResearchMaterials();
                                                                                                                                     });
