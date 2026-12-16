@@ -219,15 +219,11 @@ async function loadResearchMaterials() {
                                                                                                                               card.append(tag, heading, description, footer);
                                                                                                                                   projectGrid.appendChild(card);
                                                                                                                                     });
+                                                                                                                                      
+                                                                                                                                     projects = document.querySelectorAll(".project-card");
+                                                                                                                                     filterProjects();
+                                                                                                                                      }
 
-                                                                                                                                      projects = document.querySelectorAll(".project-card");
-                                                                                                                                        
-                                                                                                                                    
+                                                                                                                                      loadResearchMaterials();
 
-                                                                                                                                        loadResearchMaterials();
-                                                                                                                                    });
-                                                     
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        filterProjects();
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        });
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+                                                                                                                                      });
