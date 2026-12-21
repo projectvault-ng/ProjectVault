@@ -412,3 +412,39 @@
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               }
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               }
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+/* ProjectVault project-details and Selar checkout interface */
+.pv-modal-overlay {
+  position: fixed; inset: 0; z-index: 100000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px; background: rgba(8, 22, 42, .78);
+}
+.pv-modal {
+  position: relative; width: min(100%, 560px); max-height: 88vh; overflow: auto;
+  padding: 30px; border-radius: 18px; background: #fff; color: #142b49;
+  box-shadow: 0 24px 80px rgba(0,0,0,.28);
+}
+.pv-modal-close {
+  position: absolute; top: 12px; right: 15px; width: 38px; height: 38px;
+  border: 0; border-radius: 50%; background: #eef2f7; color: #142b49;
+  font-size: 27px; cursor: pointer;
+}
+.pv-modal-tag { display: inline-block; margin: 0 42px 12px 0; padding: 6px 11px;
+  border-radius: 30px; background: #eaf1fa; color: #174477; font-size: 12px; font-weight: 700; }
+.pv-modal h2 { margin: 0 35px 20px 0; color: #102b50; font-size: clamp(21px, 4vw, 28px); line-height: 1.25; }
+.pv-modal h3 { margin: 0 0 8px; font-size: 16px; }
+.pv-modal p { line-height: 1.65; }
+.pv-modal-price { margin: 18px 0 8px; font-size: 21px; font-weight: 800; color: #102b50; }
+.pv-modal-note { padding: 12px 14px; border-left: 3px solid #2c6aa6; background: #f4f7fb; font-size: 13px; }
+.pv-modal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+.pv-buy-button, .pv-secondary-button { display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 18px; border: 0; border-radius: 9px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.pv-buy-button { background: #123d68; color: #fff; }
+.pv-buy-button:hover { background: #0b2c4d; }
+.pv-secondary-button { background: #edf1f6; color: #18324f; }
+.pv-coming-soon { flex-basis: 100%; margin: 4px 0 0; color: #72501a; font-size: 13px; }
+.project-card[hidden] { display: none !important; }
+@media (max-width: 560px) {
+  .pv-modal { padding: 24px 20px; }
+  .pv-modal-actions { flex-direction: column; align-items: stretch; }
+  .pv-buy-button, .pv-secondary-button { width: 100%; box-sizing: border-box; }
+}
