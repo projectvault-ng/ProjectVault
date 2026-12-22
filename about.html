@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243d">
+  <meta name="description" content="Learn about ProjectVault, get answers to common questions, and contact our support team.">
+  <title>About, FAQs & Contact — ProjectVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="info-pages.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html#home" aria-label="ProjectVault home">
+        <span class="brand-mark">PV</span><span class="brand-name">Project<span>Vault</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#projects">Research library</a>
+        <a href="about.html#about">About</a>
+        <a href="about.html#faq">FAQs</a>
+        <a href="about.html#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="index.html#projects">Explore projects <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="info-hero">
+      <span class="section-kicker">PROJECTVAULT INFORMATION CENTRE</span>
+      <h1>Here to make your research journey easier.</h1>
+      <p>Learn about our platform, find answers before you purchase, or contact us for assistance.</p>
+      <div class="info-hero-links">
+        <a href="#about">About us</a><a href="#faq">Frequently asked questions</a><a href="#contact">Contact support</a>
+      </div>
+    </section>
+
+    <section class="info-page-section" id="about">
+      <div class="info-heading"><span class="section-kicker">WHO WE ARE</span><h2>About ProjectVault</h2></div>
+      <div class="info-copy">
+        <p>ProjectVault is an online academic resource marketplace created to make it easier for students and researchers to discover relevant research topics and project materials. We bring available materials together in one convenient place, where visitors can browse by subject, read project descriptions and review prices before proceeding to checkout.</p>
+        <p>Our aim is to make the search for academic reference materials simpler and more accessible. Our catalogue includes research areas such as Nursing and Health, Education, Business Studies and other fields as the library grows.</p>
+        <p>ProjectVault is a resource platform. Materials should be used responsibly for learning, research guidance and academic reference. Students remain responsible for following their institution's rules, carrying out their own work and properly acknowledging sources.</p>
+      </div>
+      <a class="info-back-link" href="index.html#projects">Browse the research library →</a>
+    </section>
+
+    <section class="info-page-section info-page-alt" id="faq">
+      <div class="info-heading"><span class="section-kicker">HELP CENTRE</span><h2>Frequently Asked Questions</h2><p>Quick answers before you choose a research material.</p></div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>How do I purchase a research project?</summary><p>Browse the research library, select a project and tap <strong>View details</strong>. Review its description and price, then choose <strong>Buy securely on Selar</strong> to continue to the product checkout page.</p></details>
+        <details class="faq-item"><summary>How do I receive the research material after payment?</summary><p>Checkout and digital product access are handled by Selar. After your payment is confirmed, follow the access or download instructions provided by Selar for that product. If you cannot locate your file, contact us with your order details so we can help you find the right support route.</p></details>
+        <details class="faq-item"><summary>Can I see project details before buying?</summary><p>Yes. Select <strong>View details</strong> on a project card to read its description and see its listed price before proceeding to checkout.</p></details>
+        <details class="faq-item"><summary>What payment methods can I use?</summary><p>Available payment methods are displayed on the Selar checkout page. The options shown there may depend on your location and Selar's current payment services.</p></details>
+        <details class="faq-item"><summary>Can I submit a purchased project as my own work?</summary><p>No. Project materials are provided as academic reference and learning resources. Do not submit another person's work as your own. Follow your institution's academic integrity rules, cite sources properly and prepare your own original submission.</p></details>
+        <details class="faq-item"><summary>What if I have a problem with my order or download?</summary><p>Email us at <a href="mailto:saviorpublishers@gmail.com">saviorpublishers@gmail.com</a>. Include the product title and your Selar order reference. Never send your password or full payment-card details.</p></details>
+        <details class="faq-item"><summary>Will every research topic be available?</summary><p>Our catalogue is updated as materials become available. If you cannot find a topic, check back later or contact us to ask whether a relevant resource is available.</p></details>
+      </div>
+    </section>
+
+    <section class="info-page-section" id="contact">
+      <div class="contact-panel">
+        <div><span class="section-kicker">WE'RE HERE TO HELP</span><h2>Contact ProjectVault</h2><p>Questions about a listing, checkout or finding your purchased material? Send us an email. Include the project title and relevant order reference where applicable so we can understand your enquiry.</p></div>
+        <a class="contact-email" href="mailto:saviorpublishers@gmail.com">saviorpublishers@gmail.com <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main"><a class="brand footer-brand" href="index.html#home"><span class="brand-mark">PV</span><span class="brand-name">Project<span>Vault</span></span></a><p>Discover. Research. Learn.</p><a href="#top" class="back-top">Back to top ↑</a></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> ProjectVault. All rights reserved.</span><span>Academic resources, made easier.</span></div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
