@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#102b50">
+  <title>ProjectVault Admin</title>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color:#182437;background:#f3f6fa;font-synthesis:none}*{box-sizing:border-box}body{margin:0}.top{background:#102b50;color:white;padding:18px max(18px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:21px;font-weight:800}.brand span{font-weight:400;color:#cbd9ea}.wrap{max-width:1050px;margin:28px auto;padding:0 16px}.panel{background:#fff;border:1px solid #e0e7ef;border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px #102b500a}.hidden{display:none!important}h1{font-size:25px;margin:0 0 8px}h2{font-size:19px;margin:0 0 16px}.muted{color:#64748b;line-height:1.5}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field.full{grid-column:1/-1}label{font-size:14px;font-weight:700}input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:12px;font:inherit;background:white;color:#182437}textarea{min-height:120px;resize:vertical}button{border:0;border-radius:9px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}.primary{background:#102b50;color:#fff}.secondary{background:#eaf0f7;color:#102b50}.danger{background:#fff0f0;color:#b42318}.top button{background:#fff;color:#102b50}.actions{display:flex;gap:9px;flex-wrap:wrap}.status{font-size:13px;margin-top:12px;min-height:18px}.status.error{color:#b42318}.status.ok{color:#087443}.project{border:1px solid #e1e7ef;border-radius:11px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.project h3{font-size:15px;margin:0 0 6px}.project p{font-size:13px;color:#64748b;margin:0 0 7px;line-height:1.4}.tag{display:inline-block;background:#edf3fa;color:#27486c;border-radius:20px;padding:4px 9px;font-size:12px;margin-right:6px}.price{font-weight:800;color:#102b50}.project-actions{display:flex;gap:7px;flex-shrink:0}.small{padding:8px 10px;font-size:13px}.login{max-width:460px;margin:65px auto}.notice{background:#fff8e6;border:1px solid #f3dfaa;border-radius:10px;padding:12px;color:#775b16;font-size:13px;line-height:1.5}@media(max-width:650px){.wrap{margin:18px auto}.panel{padding:17px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.project{display:block}.project-actions{margin-top:12px}.top{padding:16px}.login{margin:35px auto}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="brand">Project<span>Vault</span> <small style="font-size:12px;font-weight:400">ADMIN</small></div><button id="logoutBtn" class="hidden" type="button">Sign out</button></header>
+  <main class="wrap">
+    <section id="loginPanel" class="panel login">
+      <h1>Administrator login</h1><p class="muted">Sign in to manage the research materials displayed on ProjectVault.</p>
+      <form id="loginForm"><div class="field"><label for="password">Administrator password</label><input id="password" type="password" autocomplete="current-password" required></div><button class="primary" type="submit">Sign in</button><div id="loginStatus" class="status" aria-live="polite"></div></form>
+      <p class="muted" style="font-size:12px">This area is private. Do not share your administrator password.</p>
+    </section>
+    <section id="appPanel" class="hidden">
+      <div class="panel"><h1>Research materials</h1><p class="muted">Add, update, publish or remove the projects shown on your public storefront.</p><div id="notice" class="notice">Changes are saved securely to your Cloudflare project storage.</div></div>
+      <section class="panel" id="editorPanel"><h2 id="formHeading">Add a research project</h2>
+        <form id="projectForm"><input id="projectId" type="hidden"><div class="form-grid">
+          <div class="field full"><label for="title">Project title *</label><input id="title" maxlength="240" required></div>
+          <div class="field full"><label for="description">Description *</label><textarea id="description" maxlength="5000" required></textarea></div>
+          <div class="field"><label for="category">Category *</label><select id="category" required><option value="Education">Education</option><option value="Nursing">Nursing &amp; Health</option><option value="Business">Business Studies</option><option value="Accounting">Accounting</option><option value="Public Administration">Public Administration</option><option value="Social Sciences">Social Sciences</option><option value="Other">Other</option></select></div>
+          <div class="field"><label for="price">Price (₦) *</label><input id="price" type="number" min="0" step="1" required></div>
+          <div class="field full"><label for="selar">Selar product link</label><input id="selar" type="url" placeholder="https://selar.com/your-product-link"></div>
+          <div class="field full"><label for="cover">Cover image URL (optional)</label><input id="cover" type="url" placeholder="https://..."></div>
+          <div class="field"><label for="status">Visibility</label><select id="status"><option value="published">Published — visible to customers</option><option value="draft">Draft — hidden from customers</option></select></div>
+        </div><div class="actions"><button class="primary" type="submit" id="saveBtn">Save project</button><button class="secondary" type="button" id="resetBtn">Clear form</button></div><div id="formStatus" class="status" aria-live="polite"></div></form>
+      </section>
+      <section class="panel"><h2>All projects <span id="projectCount" class="muted" style="font-size:13px"></span></h2><div id="projectList"><p class="muted">Loading projects…</p></div></section>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

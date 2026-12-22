@@ -1,9 +1,18 @@
-
 {
   "name": "projectvault",
-    "compatibility_date": "2026-12-02",
-      "assets": {
-          "directory": "."
-            }
-            }
-            
+  "main": "worker.js",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "PROJECTS",
+      "id": "20169b26803d47bab6730943af9c35f1"
+    }
+  ]
+}
