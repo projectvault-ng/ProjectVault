@@ -75,7 +75,7 @@
       const copy = document.createElement("p"); copy.textContent = description;
       const priceLine = document.createElement("p"); priceLine.className = "pv-modal-price"; priceLine.textContent = `Price: ${money(price)}`;
       const note = document.createElement("p"); note.className = "pv-modal-note";
-      note.textContent = "Review the project details before purchasing. Secure checkout and digital delivery are handled through the linked Selar product page.";
+      note.textContent = "Before paying, confirm that the project title and price shown here match the Selar checkout page. Payment is processed securely through Selar, not on ProjectVault. Follow the instructions on Selar after payment to access your purchase.";
       const actions = document.createElement("div"); actions.className = "pv-modal-actions";
       const closeAction = makeButton("Continue browsing", "pv-secondary-button");
       closeAction.addEventListener("click", () => overlay.remove()); actions.appendChild(closeAction);
