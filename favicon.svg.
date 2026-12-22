@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#10243d"/>
+  <text x="32" y="42" text-anchor="middle"
+        font-family="Arial,sans-serif"
+        font-size="25" font-weight="bold"
+        fill="#ffffff">PV</text>
+  <circle cx="51" cy="49" r="5" fill="#7ed8c2"/>
+</svg>
