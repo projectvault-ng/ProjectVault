@@ -154,7 +154,6 @@ projectLink.style.textDecoration = "none";
 body.append(meta, heading, description, footer, projectLink);
 card.append(cover, body);
 fragment.appendChild(card);
-        body.append(meta, heading, description, footer); card.append(cover, body); fragment.appendChild(card);
       });
       grid.replaceChildren(fragment);
       filterProjects();
