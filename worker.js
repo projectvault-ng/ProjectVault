@@ -40,12 +40,24 @@ function safeEqual(a, b) {
   for (let i = 0; i < Math.max(aa.length, bb.length); i++) diff |= (aa[i] || 0) ^ (bb[i] || 0);
   return diff === 0;
 }
+
 async function getProjects(env) {
-  let value = await env.PROJECTS.get(PROJECTS_KEY, "json");
-  if (!Array.isArray(value)) {
-    value = DEFAULT_PROJECTS;
-    await env.PROJECTS.put(PROJECTS_KEY, JSON.stringify(value));
+  const raw = await env.PROJECTS.get(PROJECTS_KEY);
+
+  if (raw === null) return [];
+
+  let value;
+
+  try {
+    value = JSON.parse(raw);
+  } catch {
+    throw new Error("Project storage data is invalid. Existing data has been preserved.");
   }
+
+  if (!Array.isArray(value)) {
+    throw new Error("Project storage format is invalid. Existing data has been preserved.");
+  }
+
   return value;
 }
 function cleanProject(input, previous = {}) {
