@@ -145,7 +145,9 @@ export default {
     headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
     headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
-
+    headers.set(
+  "Content-Security-Policy", "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://selar.com https://www.selar.com; upgrade-insecure-requests"
+);
     return new Response(response.body, {
       status: response.status,
       statusText: response.statusText,
