@@ -1,51 +1,6 @@
 const COOKIE_NAME = "pv_admin_session";
 const PROJECTS_KEY = "projects:v1";
 const DEFAULT_PROJECTS = [];
-    id: "pv-social-media",
-    title: "Impact of Social Media on Students' Academic Performance",
-    description: "Explore the relationship between social media usage and academic achievement among students.",
-    category: "Education",
-    price_ngn: 3500,
-    selar_url: "",
-    cover_image_url: "",
-    status: "published",
-    created_at: "2026-01-01T00:00:00.000Z"
-  },
-  {
-    id: "pv-healthcare-delivery",
-    title: "Factors Affecting Quality Healthcare Delivery in Hospitals",
-    description: "An examination of factors influencing healthcare service delivery and patient satisfaction.",
-    category: "Nursing",
-    price_ngn: 4000,
-    selar_url: "",
-    cover_image_url: "",
-    status: "published",
-    created_at: "2026-01-02T00:00:00.000Z"
-  },
-  {
-    id: "pv-small-business",
-    title: "The Role of Small-Scale Businesses in Economic Development",
-    description: "An assessment of small businesses and their contributions to economic growth.",
-    category: "Business",
-    price_ngn: 3000,
-    selar_url: "",
-    cover_image_url: "",
-    status: "published",
-    created_at: "2026-01-03T00:00:00.000Z"
-  },
-  {
-    id: "pv-puerperal-sepsis",
-    title: "Knowledge of Puerperal Sepsis Among Pregnant Women Attending Antenatal Clinic at St. Joseph's Hospital Adazi-Nnukwu, Anambra State",
-    description: "This research project examines the knowledge of puerperal sepsis among pregnant women attending antenatal clinic at St. Joseph’s Hospital, Adazi-Nnukwu, Anambra State. The document is organised into five chapters and includes relevant references and an appendix.",
-    category: "Nursing",
-    price_ngn: 6000,
-    selar_url: "https://selar.com/94t9733184",
-    cover_image_url: "",
-    status: "published",
-    created_at: "2026-01-04T00:00:00.000Z"
-  }
-];
-
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
