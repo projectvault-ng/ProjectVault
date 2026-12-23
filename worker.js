@@ -1,6 +1,6 @@
 const COOKIE_NAME = "pv_admin_session";
 const PROJECTS_KEY = "projects:v1";
-const DEFAULT_PROJECTS = [
+const DEFAULT_PROJECTS = [];
   {
     id: "pv-social-media",
     title: "Impact of Social Media on Students' Academic Performance",
