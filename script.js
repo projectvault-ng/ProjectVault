@@ -165,7 +165,7 @@
     filterProjects();
     (async () => {
       try { const loaded = await loadCloudflareProjects(); if (loaded) return; }
-      catch (error) { console.warn("ProjectVault is using its built-in catalogue.", error); }
+      catch (error) { console.warn("ProjectVault could not load its Cloudflare catalogue.", error); }
       await loadSupabaseProjects();
     })();
   });
