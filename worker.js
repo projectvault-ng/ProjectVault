@@ -60,6 +60,117 @@ async function getProjects(env) {
 
   return value;
 }
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function renderProjectPage(project, origin) {
+  const title = escapeHTML(project.title);
+  const description = escapeHTML(project.description);
+  const category = escapeHTML(project.category);
+  const price = Number(project.price_ngn || 0);
+  const url = `${origin}/project/${encodeURIComponent(project.id)}`;
+  const image = /^https:\/\//i.test(project.cover_image_url || "")
+    ? project.cover_image_url : "";
+
+  const checkout = /^https:\/\/(www\.)?selar\.com\//i.test(project.selar_url || "")
+    ? project.selar_url : "";
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": project.title,
+    "description": project.description,
+    "url": url,
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "ProjectVault"
+    }
+  };
+
+  if (image) structuredData.image = image;
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="description" content="${description}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${title} — ProjectVault">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${url}">
+<meta property="og:site_name" content="ProjectVault">
+<meta name="twitter:card" content="summary">
+<title>${title} — ProjectVault</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/info-pages.css">
+<script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="nav-wrap">
+<a class="brand" href="/"><span class="brand-mark">PV</span><span class="brand-name">Project<span>Vault</span></span></a>
+<nav class="main-nav"><a href="/">Home</a><a href="/about.html#about">About</a><a href="/about.html#contact">Contact</a></nav>
+<a class="nav-cta" href="/">Explore projects ↗</a>
+</div>
+</header>
+<main class="section">
+<p><a href="/">← Back to research library</a></p>
+<p class="section-kicker">${category}</p>
+<h1>${title}</h1>
+${image ? `<img src="${escapeHTML(image)}" alt="${title} cover" style="max-width:100%;height:auto" loading="eager">` : ""}
+<h2>Project overview</h2>
+<p>${description}</p>
+<p><strong>Price: ${new Intl.NumberFormat("en-NG", {style:"currency",currency:"NGN",maximumFractionDigits:0}).format(price)}</strong></p>
+${checkout ? `<p><a class="cta-button" href="${escapeHTML(checkout)}" target="_blank" rel="noopener noreferrer">Buy securely on Selar →</a></p>` : ""}
+<p>Payment is processed securely through Selar. Please review the project details before purchasing.</p>
+</main>
+<footer class="site-footer">
+<div class="footer-main">
+<a class="brand footer-brand" href="/"><span class="brand-mark">PV</span><span class="brand-name">Project<span>Vault</span></span></a>
+<p>Discover. Research. Learn.</p>
+<div class="footer-links">
+<a href="/about.html#about">About Us</a>
+<a href="/about.html#faq">FAQs</a>
+<a href="/about.html#contact">Contact</a>
+<a href="/policies.html#privacy">Privacy Policy</a>
+<a href="/policies.html#terms">Terms of Use</a>
+</div>
+</div>
+</footer>
+</body>
+</html>`;
+}
+
+function renderProjectSitemap(projects, origin) {
+  const urls = [
+    `${origin}/`,
+    `${origin}/about.html`,
+    `${origin}/policies.html`,
+    ...projects
+      .filter((project) => project.status === "published")
+      .map((project) => `${origin}/project/${encodeURIComponent(project.id)}`)
+  ];
+
+  const xml = urls.map((url) =>
+    `  <url><loc>${url.replace(/&/g, "&amp;")}</loc></url>`
+  ).join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${xml}\n</urlset>`;
+}
+
 function cleanProject(input, previous = {}) {
   const title = String(input.title || "").trim();
   const description = String(input.description || "").trim();
@@ -81,8 +192,52 @@ function cleanProject(input, previous = {}) {
 
 export default {
   async fetch(request, env) {
-    const url = new URL(request.url);
-    if (url.pathname.startsWith("/api/")) {
+    
+const url = new URL(request.url);
+
+if (url.pathname === "/sitemap.xml" && request.method === "GET") {
+  try {
+    const projects = await getProjects(env);
+    return new Response(renderProjectSitemap(projects, url.origin), {
+      headers: {
+        "content-type": "application/xml; charset=utf-8",
+        "cache-control": "public, max-age=300"
+      }
+    });
+  } catch {
+    return new Response("Sitemap temporarily unavailable.", { status: 503 });
+  }
+}
+
+const projectMatch = url.pathname.match(/^\/project\/([a-zA-Z0-9-]+)\/?$/);
+
+if (projectMatch && request.method === "GET") {
+  try {
+    const projects = await getProjects(env);
+    const project = projects.find(
+      (item) => item.id === projectMatch[1] && item.status === "published"
+    );
+
+    if (!project) {
+      return new Response("Research project not found.", {
+        status: 404,
+        headers: { "content-type": "text/plain; charset=utf-8" }
+      });
+    }
+
+    return new Response(renderProjectPage(project, url.origin), {
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=300"
+      }
+    });
+  } catch {
+    return new Response("Project page temporarily unavailable.", { status: 503 });
+  }
+}
+
+if (url.pathname.startsWith("/api/")) {
+  
       if (!env.PROJECTS) return json({ error: "Project storage is not configured yet." }, 503);
       if (url.pathname === "/api/projects" && request.method === "GET") {
         const projects = await getProjects(env);
