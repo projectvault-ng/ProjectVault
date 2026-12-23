@@ -139,7 +139,21 @@
         description.textContent = item.description || "Explore this research material.";
         const footer = document.createElement("div"); footer.className = "project-footer";
         const price = document.createElement("span"); price.className = "price"; price.textContent = money(item.price_ngn);
-        const view = makeButton("View details →", "view-button"); footer.append(price, view);
+        const view = makeButton("View details →", "view-button");
+footer.append(price, view);
+
+const projectLink = document.createElement("a");
+projectLink.href = `/project/${encodeURIComponent(item.id)}`;
+projectLink.textContent = "Open full project page →";
+projectLink.style.display = "inline-block";
+projectLink.style.marginTop = "12px";
+projectLink.style.fontWeight = "600";
+projectLink.style.color = "#087f8c";
+projectLink.style.textDecoration = "none";
+
+body.append(meta, heading, description, footer, projectLink);
+card.append(cover, body);
+fragment.appendChild(card);
         body.append(meta, heading, description, footer); card.append(cover, body); fragment.appendChild(card);
       });
       grid.replaceChildren(fragment);
