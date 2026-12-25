@@ -163,21 +163,36 @@ ${checkout ? `<p><a class="cta-button" href="${escapeHTML(checkout)}" target="_b
 </html>`;
 }
 
+
 function renderProjectSitemap(projects, origin) {
-  const urls = [
-    `${origin}/`,
-    `${origin}/about.html`,
-    `${origin}/policies.html`,
+  const entries = [
+    { loc: origin + "/" },
+    { loc: origin + "/about.html" },
+    { loc: origin + "/policies.html" },
     ...projects
       .filter((project) => project.status === "published")
-      .map((project) => `${origin}/project/${encodeURIComponent(project.id)}`)
+      .map((project) => {
+        const timestamp = project.updated_at && Date.parse(project.updated_at);
+        return {
+          loc: origin + "/project/" + encodeURIComponent(project.id),
+          lastmod: timestamp && Number.isFinite(timestamp)
+            ? new Date(timestamp).toISOString().slice(0, 10)
+            : ""
+        };
+      })
   ];
 
-  const xml = urls.map((url) =>
-    `  <url><loc>${url.replace(/&/g, "&amp;")}</loc></url>`
-  ).join("\n");
+  const xml = entries.map((entry) => {
+    const lastmod = entry.lastmod
+      ? "<lastmod>" + entry.lastmod + "</lastmod>"
+      : "";
+    return "  <url><loc>" + entry.loc.replace(/&/g, "&amp;") +
+      "</loc>" + lastmod + "</url>";
+  }).join("\n");
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${xml}\n</urlset>`;
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    xml + "\n</urlset>";
 }
 
 function cleanProject(input, previous = {}) {
