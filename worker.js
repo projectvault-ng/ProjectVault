@@ -95,7 +95,16 @@ function renderProjectPage(project, origin) {
       "name": "ProjectVault"
     }
   };
+  const createdDate = project.created_at && Date.parse(project.created_at);
+  const updatedDate = project.updated_at && Date.parse(project.updated_at);
 
+  if (createdDate && Number.isFinite(createdDate)) {
+    structuredData.dateCreated = new Date(createdDate).toISOString();
+  }
+
+  if (updatedDate && Number.isFinite(updatedDate)) {
+    structuredData.dateModified = new Date(updatedDate).toISOString();
+  }
   if (image) structuredData.image = image;
 
   return `<!doctype html>
